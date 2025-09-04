@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>ink.on.central.cloud</groupId>
+  <artifactId>aliyun-service-helper</artifactId>
+  <version>1.0.0</version>
+  <name>AliYun Service Helper</name>
+  <description>阿里云服务助手是一个自动化工具，用于管理和维护阿里云上的各种服务资源，包括ECS实例、RDS数据库和DNS记录等。该工具通过定时任务机制，自动执行预定义的操作，帮助用户简化云资源管理。</description>
+  <url>https://github.com/bgluminous/aliyun-service-helper</url>
+
+  <scm>
+    <connection>scm:git:git://github.com/bgluminous/aliyun-service-helper.git</connection>
+    <developerConnection>
+      scm:git:ssh://github.com/bgluminous/aliyun-service-helper.git
+    </developerConnection>
+    <url>https://github.com/bgluminous/aliyun-service-helper</url>
+  </scm>
+
+  <developers>
+    <developer>
+      <id>BGLuminous</id>
+      <email>i@on.ink</email>
+      <timezone>UTF+8</timezone>
+    </developer>
+  </developers>
+
+  <licenses>
+    <license>
+      <name>Apache License 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <properties>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- snapshot repositories -->
+  <repositories>
+    <repository>
+      <id>ark-nexus</id>
+      <name>ark-nexus</name>
+      <url>https://nexus.kiiiv.com/repository/maven-public/</url>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.heavenark.infrastructure</groupId>
+      <artifactId>ark-log</artifactId>
+      <version>3.0.2</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+      <version>2.3</version>
+    </dependency>
+
+    <!--suppress VulnerableLibrariesLocal -->
+    <dependency>
+      <groupId>com.aliyun</groupId>
+      <artifactId>ecs20140526</artifactId>
+      <version>8.2.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.aliyun</groupId>
+      <artifactId>rds20140815</artifactId>
+      <version>11.0.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.aliyun</groupId>
+      <artifactId>alidns20150109</artifactId>
+      <version>3.4.8</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.quartz-scheduler</groupId>
+      <artifactId>quartz</artifactId>
+      <version>2.5.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.38</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.jetbrains</groupId>
+      <artifactId>annotations</artifactId>
+      <version>26.0.2</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.7.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>ink.on.central.cloud.Entrance</mainClass>
+            </manifest>
+          </archive>
+          <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+          </descriptorRefs>
+        </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

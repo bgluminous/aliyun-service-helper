@@ -1,0 +1,2 @@
+arkLog:
+  detail: "{INF:TFF}{DEB:TFF}{WAR:TFF}{ERR:TFF}{VER:TFF}{FAL:TFF}"
