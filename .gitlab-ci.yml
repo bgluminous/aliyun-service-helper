@@ -22,3 +22,25 @@ build-private:
     - docker buildx build -t $BASE_REPO_URL/$PROJECT_NAME:$VERSION .
     - docker push $BASE_REPO_URL/$PROJECT_NAME:$VERSION
     - docker rmi $BASE_REPO_URL/$PROJECT_NAME:$VERSION
+
+build-public:
+  stage: build
+  tags:
+    - alma
+    - build
+    - local
+  only:
+    - /^release-.*$/
+  allow_failure: true
+  script:
+    - echo "打印环境变量~"
+    - java --version && mvn -v
+    - echo "开始分析项目元数据~"
+    - VERSION=$(mvn org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate -Dexpression=project.version -q -DforceStdout)
+    - PROJECT_NAME=$(mvn org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate -Dexpression=project.artifactId -q -DforceStdout)
+    - echo "开始编译项目~"
+    - mvn package -Dmaven.test.skip=true
+    - echo "开始打包项目~"
+    - docker buildx build -t bgluminous/$PROJECT_NAME:$VERSION .
+    - docker push $BASE_REPO_URL/$PROJECT_NAME:$VERSION
+    - docker rmi $BASE_REPO_URL/$PROJECT_NAME:$VERSION

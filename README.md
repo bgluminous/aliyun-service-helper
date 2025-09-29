@@ -34,7 +34,7 @@ java -jar aliyun-service-helper.jar --config=/path/to/settings.yml
 ### 2. Docker 部署
 
 ```bash
-docker run -d --name aliyun-service-helper -v /data/settings.yml:/settings.yml aliyun-service-helper:latest
+docker run -d --name aliyun-service-helper -v /data/settings.yml:/settings.yml bgluminous/aliyun-service-helper:latest
 ```
 
 ### 3. Docker-Compose 部署
@@ -327,6 +327,12 @@ aliyun-service-helper/
 ├── pom.xml                         # Maven配置文件
 └── README.md                       # 说明文档
 ```
+
+--------------------------------
+## Stargazers over time
+
+[![Stargazers over time](https://starchart.cc/bgluminous/aliyun-service-helper.svg?variant=adaptive)](https://starchart.cc/bgluminous/aliyun-service-helper)
+
 
 --------------------------------
 
